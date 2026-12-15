@@ -48,7 +48,7 @@ All figures come from the native DHIS2 reporting rate metrics (`EXPECTED_REPORTS
 2. Go to **App Hub**, search for *Reporting Completeness Explorer* and click **Install**.
 
 ### Option B: upload the ZIP
-1. Download `reporting-completeness-explorer-<version>.zip` from the [Releases](https://github.com/alkhshbia/Reporting-Completeness-Explorer/releases) page, or build it yourself (see below).
+1. Download [`dist/reporting-completeness-explorer-1.1.0.zip`](dist/reporting-completeness-explorer-1.1.0.zip) (click **Download raw file**), or build it yourself (see below).
 2. In DHIS2, open **App Management → Manual install** (*Upload app* in older versions).
 3. Select the ZIP file and upload it.
 4. Reload DHIS2. Open **Reporting Completeness Explorer** from the app menu.
@@ -88,6 +88,7 @@ src/                 App source (packaged as-is; no build step)
   app.js             Application logic (vanilla JS, no dependencies)
   icon.svg           App icon
 docs/screenshots/    Screenshots used here and on the App Hub
+dist/                Ready-to-install ZIP packages
 ```
 
 ## Roadmap
