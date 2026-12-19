@@ -10,12 +10,13 @@ Source: GitHub main commit 7d5b251; candidate branch app-hub-approval-1.1.1.
 | Manifest, ZIP contents and integrity | PASS (see package verification) |
 | Automated browser smoke test | PASS: hosted GitHub Actions run 50477441945; synthetic fixture only |
 | Five screenshot captures | PASS: artifact 17305881322 from hosted run 50477441945; ZIP integrity checked and five images visually reviewed |
-| Live DHIS2 API | BLOCKED: direct system/info HTTP request returned 404; no authenticated test completed |
-| DHIS2 2.43 global-shell integration and installation | NOT RUN |
+| Live DHIS2 API | PASS (smoke): 2.43.3, revision 541f865, metadata and reporting analytics |
+| DHIS2 2.43.3 global-shell integration and installation | PASS: exact candidate ZIP manually installed; app opened inside one global header |
 | Prior DHIS2 versions | NOT RUN |
-| Human QA signoff and results comparison with native reporting summary | PENDING |
+| Native Analytics API cross-check | PASS for one zero-received district sample only |
+| Human QA signoff, nonzero live data, restricted-user testing and native Reporting Rate Summary comparison | PENDING |
 
-A stubbed/local test is not proof of DHIS2 release compatibility. The provisional manifest floor 2.43 expresses intent, not the earliest validated release. Before App Hub publication, verify the exact live instance version, installation, shell, API behavior, and native results; only then confirm or change minDHIS2Version.
+The manifest floor remains 2.43, the targeted release series. The earliest and only exact release smoke-tested is 2.43.3; 2.43.0–2.43.2 and all prior series remain unverified. Full compatibility and stable-release approval require the remaining validation gates below.
 
 ## Reproduce tests and screenshots
 From the repository root:
@@ -52,4 +53,16 @@ Both runs passed the complete synthetic browser harness. The latter corrected th
 
 [Successful workflow run](https://github.com/alkhshbia/Reporting-Completeness-Explorer/actions/runs/50477441945)
 
-These results validate the app against a synthetic contract, not a live DHIS2 release. Live compatibility and global-shell verification remain pending.
+These results validate the app against a synthetic contract. The separate live smoke test below validates selected functionality on DHIS2 2.43.3.
+
+
+## Live smoke test — 2026-12-19
+- Environment: official Sierra Leone public demonstration server, https://play.im.dhis2.org/stable-2-43-3; /api/system/info returned version 2.43.3, revision 541f865, ISO calendar. Original requested 2.43.2.1 URL returned HTTP 404 and was not tested.
+- Installed repository candidate v1.1.1 ZIP through App Management > Manual install; App Management displayed installed version 1.1.1. Launched via app management into the global shell; observed one navigation header and an app content heading.
+- Real metadata: 19 supported monthly/weekly data sets and four configured organisation unit levels loaded; no organisation-unit-level HTTP 404.
+- Child Health monthly June 2024 and June 2020: 13 districts loaded. Sorted ascending by expected reports; clicked district to drill down and verified 15 child units loaded with chiefdom level and parent scope selected. The displayed historical example showed explicit zero actual and on-time reports, not unavailable data.
+- Independent native API sample: Child Health (BfMAe6Itzgt), June 2024 (202406), Bo (O6uvpzGd5pu). Native /api/analytics with dimensions dx (the five reporting metrics), pe and ou returned expected 126, actual 0, actual on time 0, reporting rate 0, reporting rate on time 0; these match the app. Missing = 126, late = 0. This is an independent direct endpoint comparison, not a native Reporting Rate Summary UI or nonzero-data verification.
+- IDSR Weekly selected automatically generated Monday-start IDs and labels; 2026W50 (7–13 December) queried successfully with 12-week trend and 13 districts. IDSR Weekly (Start Wednesday) generated 2026WedW50 (9–15 December), automatically used weekly periods, and queried successfully with 52-week trend and 13 districts.
+- Default current ART monthly summary returned no analytics and the app showed the explicit no-data message, not a metadata error.
+- Remaining: human reviewer sign-off; limited district account permissions; compare nonzero counts and rates with native Reporting Rate Summary at multiple levels; validate alternate week starts and calendar boundaries on live servers, representative large hierarchies, deadline semantics, live CSV and all earlier patches if compatibility is to be claimed. Synthetic tests cover several of these UI cases but do not replace live tests.
+- App Hub candidate remains Development; stable v1.1.0 not modified. Five synthetic screenshots only. No live operational screenshots were uploaded.
