@@ -1,0 +1,44 @@
+# Release verification report — 1.1.1 candidate
+Date: 2026-12-19
+Source: GitHub main commit 7d5b251; candidate branch app-hub-approval-1.1.1.
+
+## Actual results
+| Check | Result |
+|---|---|
+| JavaScript parse: app and browser harness | PASS |
+| Node VM assertions (10): monthly rollover, Monday week-year edge, Saturday date label, report arithmetic, weighted summary, null and zero handling | PASS |
+| Manifest, ZIP contents and integrity | PASS (see package verification) |
+| Automated browser smoke test | BLOCKED: local Chromium executable absent; Playwright browser download returned HTTP 403 |
+| Five screenshot captures | BLOCKED: same cause; cloud browser blocked local file URL. No operational screenshots used. |
+| Live DHIS2 API | BLOCKED: direct system/info HTTP request returned 404; no authenticated test completed |
+| DHIS2 2.43 global-shell integration and installation | NOT RUN |
+| Prior DHIS2 versions | NOT RUN |
+| Human QA signoff and results comparison with native reporting summary | PENDING |
+
+A stubbed/local test is not proof of DHIS2 release compatibility. The provisional manifest floor 2.43 expresses intent, not the earliest validated release. Before App Hub publication, verify the exact live instance version, installation, shell, API behavior, and native results; only then confirm or change minDHIS2Version.
+
+## Reproduce tests and screenshots
+From the repository root:
+```sh
+node --check src/app.js
+node --check tests/browser-smoke.cjs
+node tests/unit.cjs
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+node tests/browser-smoke.cjs
+```
+If a local Chromium binary is already installed, set CHROMIUM_PATH to its executable. Browser fixtures are served on loopback; no live DHIS2 data or credentials are used. The mock endpoint version string is fictional. The harness tests client behavior and captures five PNGs in docs/screenshots. Review each image for clipping, visible synthetic labeling and absence of operational information. Do not claim browser PASS unless the command exits successfully.
+
+## Live validation checklist
+- Install candidate on a controlled DHIS2 2.43 environment; record exact build, test date and tester.
+- Launch from app menu, confirm global shell displays navigation once and app title appears only in content.
+- Check API root discovery (including /api/apps), metadata accessibility and permissions for administrator and limited district account.
+- Select actual monthly and supported weekly data sets. Check week IDs, dates and year boundaries against DHIS2 period selector; validate server calendar rules rather than assuming Gregorian.
+- Compare expected, received, on-time, missing and late counts and rates against native Reporting Rate Summary at Admin 1, Admin 2 and reporting facility levels.
+- Verify hierarchy scoping, drill-down, trends, heatmaps, watchlist, targets, zero/null behavior and CSV.
+- Verify that the app makes no server writes, and confirm performance with large organisation unit hierarchies.
+- Check deadline interpretation before use for escalation.
+- Record anomalies, fix, retest and have a human QA reviewer sign off. Confirm copyright authorization before public release.
+
+## CI
+The candidate review branch includes a GitHub Actions workflow for running the same unit checks and browser harness on a hosted runner. The workflow uses only the synthetic API fixture; it does not access the live DHIS2 server. A successful run produces a screenshot artifact for review. A workflow definition alone is not proof of test completion.
