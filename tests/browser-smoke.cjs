@@ -82,6 +82,7 @@ const server=http.createServer((req,res)=>{
   // Screenshots always include a prominent fictional-data banner, never live data.
   const shots=path.join(root,'docs','screenshots');
   await page.evaluate(()=>{const b=document.createElement('div');b.textContent='DEMONSTRATION ONLY • Synthetic API fixture • No real surveillance data';b.style='background:#fff1cc;color:#705000;padding:12px 24px;font:600 15px system-ui';document.body.prepend(b);});
+  await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:path.join(shots,'01-overview.png')});
   async function capture(selector,name){
    const el=page.locator(selector);await el.evaluate(e=>{let b=document.createElement('div');b.className='demo-capture';b.textContent='DEMONSTRATION ONLY • Synthetic data';b.style='color:#705000;background:#fff1cc;padding:10px;margin-bottom:12px;font-weight:600';e.prepend(b)});
