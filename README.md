@@ -4,7 +4,9 @@ A lightweight DHIS2 web app for national and sub-national surveillance superviso
 
 It runs entirely in the browser on top of the native DHIS2 Web API and Analytics. It needs no backend, stores no credentials and never writes data or metadata to the server.
 
-![Overview](docs/screenshots/01-overview.jpg)
+**Release candidate:** synthetic browser checks and selected live smoke checks passed on DHIS2 2.43.3; awaiting full compatibility and human QA sign-off.
+
+![Demonstration overview](docs/screenshots/01-overview.png)
 
 ## Features
 
@@ -20,22 +22,26 @@ It runs entirely in the browser on top of the native DHIS2 Web API and Analytics
 - **Configurable targets for each data set.** These are saved in the browser and do not change DHIS2 metadata.
 - **CSV export** of the performance table.
 
-All figures come from the native DHIS2 reporting rate metrics (`EXPECTED_REPORTS`, `ACTUAL_REPORTS`, `ACTUAL_REPORTS_ON_TIME`, `REPORTING_RATE`, `REPORTING_RATE_ON_TIME`). These are based on data set completion registrations and organisation unit assignments, so the numbers match the built-in Reporting Rate Summary.
+All figures come from the native DHIS2 reporting rate metrics (`EXPECTED_REPORTS`, `ACTUAL_REPORTS`, `ACTUAL_REPORTS_ON_TIME`, `REPORTING_RATE`, `REPORTING_RATE_ON_TIME`). These are based on data set completion registrations and organisation unit assignments, and should be cross-checked against the built-in Reporting Rate Summary before operational use.
 
 ## Screenshots
 
-| | |
+Five screenshots were captured from the app UI using a fully synthetic API fixture on GitHub Actions run 50477441945. The images were reviewed; names, figures and reporting units are fictional. Each screenshot visibly identifies the demonstration data. Do not submit the old operational screenshots. See [docs/TESTING.md](docs/TESTING.md) for reproduction.
+
+| Screenshot | Demonstrated feature |
 |---|---|
-| ![Trend](docs/screenshots/02-trend.jpg) | ![Performance table](docs/screenshots/03-performance-table.jpg) |
-| **Reporting trend** | **Admin 1 performance table** |
-| ![Heatmap](docs/screenshots/04-heatmap.jpg) | ![Watchlist](docs/screenshots/05-watchlist.jpg) |
-| **Reporting consistency heatmap** | **Priority watchlist** |
-| ![Quadrant](docs/screenshots/06-quadrant.jpg) | ![Drill-down](docs/screenshots/07-drilldown-admin2.jpg) |
-| **Completeness vs timeliness** | **Drill-down to Admin 2** |
+| [01-overview.png](docs/screenshots/01-overview.png) | Controls and summary indicators |
+| [02-trend.png](docs/screenshots/02-trend.png) | Reporting trends |
+| [03-admin2.png](docs/screenshots/03-admin2.png) | Geographical drill-down |
+| [04-heatmap.png](docs/screenshots/04-heatmap.png) | Reporting consistency |
+| [05-watchlist.png](docs/screenshots/05-watchlist.png) | Prioritization and follow-up |
+
+Earlier operational screenshots are not approved for redistribution and have been removed from this candidate's current tree. Prior Git history may still contain them: repository owners should assess access and any necessary remediation.
 
 ## Requirements
 
-- DHIS2 **2.43** (the version it was developed for). It uses only stable Web API endpoints, so earlier 2.3x/2.4x versions will probably work too, but they have not been tested.
+- DHIS2 **2.43** is the intended minimum release series. The earliest and only exact release smoke-tested is **2.43.3 (revision 541f865)** on 19 December 2026. Earlier 2.43 patches and earlier series have not been validated; the candidate remains Development until full validation and human sign-off. See [test report](docs/TESTING.md) for the independent native API comparison and remaining gates.
+- DHIS2 2.42 introduced the global shell. This app supplies only its in-content page title, not a local DHIS2 navigation header. Installation and global-shell launch with a single navigation header passed the live smoke check on 2.43.3.
 - Your user account needs:
   - the authority to install apps (*App Management*) in order to install it
   - read access to the data sets and organisation units you want to analyse
@@ -43,12 +49,12 @@ All figures come from the native DHIS2 reporting rate metrics (`EXPECTED_REPORTS
 
 ## Installation
 
-### Option A: from the DHIS2 App Hub
+### Option A: from the DHIS2 App Hub (after approval and publication)
 1. In DHIS2, open **App Management**.
 2. Go to **App Hub**, search for *Reporting Completeness Explorer* and click **Install**.
 
 ### Option B: upload the ZIP
-1. Download [`dist/reporting-completeness-explorer-1.1.0.zip`](dist/reporting-completeness-explorer-1.1.0.zip) (click **Download raw file**), or build it yourself (see below).
+1. Download [`dist/reporting-completeness-explorer-1.1.1.zip`](dist/reporting-completeness-explorer-1.1.1.zip) (click **Download raw file**), or build it yourself (see below).
 2. In DHIS2, open **App Management → Manual install** (*Upload app* in older versions).
 3. Select the ZIP file and upload it.
 4. Reload DHIS2. Open **Reporting Completeness Explorer** from the app menu.
@@ -60,6 +66,8 @@ To upgrade, upload the newer ZIP. DHIS2 replaces the installed version. If the o
 git clone https://github.com/alkhshbia/Reporting-Completeness-Explorer.git
 cd Reporting-Completeness-Explorer/src
 zip -r ../reporting-completeness-explorer.zip manifest.webapp index.html app.js icon.svg
+cd ..
+zip -j reporting-completeness-explorer.zip LICENSE
 ```
 `manifest.webapp` must be at the root of the ZIP, not inside a sub-folder.
 
@@ -99,9 +107,14 @@ dist/                Ready-to-install ZIP packages
 - Automated reminders and escalation
 - Master Health Facility List / HeRAMS integration for surveillance coverage
 
+## AI-assisted development and human oversight
+
+AI tools have assisted software development, troubleshooting and technical documentation. The development team retains responsibility for planning and defining requirements, reviewing each implementation step, checking proposed code and documentation, and approving releases. Independent functional and integration testing, including comparison with native DHIS2 reporting statistics and independently calculated examples, is required; AI-generated outputs are not accepted as evidence of correctness on their own. The automated browser tests in this repository supplement, but do not replace, human review and live-server validation. The application itself does not send surveillance data to an AI service or use AI at runtime.
+
+## License
+
+BSD-3-Clause. See [LICENSE](LICENSE).
+
 ## Changelog
-- **1.1.0**: Hierarchical drill-down, enhanced indicators, heatmap, priority watchlist, quadrant analysis, geographic ranking, per-data-set targets.
-- **1.0.3**: The data set drives the period type automatically.
-- **1.0.2**: Weekly periods with configurable start days.
-- **1.0.1**: Robust API base URL discovery; independent metadata loading.
-- **1.0.0**: First release.
+
+See [CHANGELOG.md](CHANGELOG.md).

@@ -1,0 +1,37 @@
+name: App Hub candidate checks
+on:
+  push:
+    branches: ['app-hub-approval-1.1.1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run unit and syntax tests
+        run: |
+          node --check src/app.js
+          node --check tests/browser-smoke.cjs
+          node tests/unit.cjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Run synthetic UI checks and capture screenshots
+        run: node tests/browser-smoke.cjs
+      - name: Upload synthetic screenshot set
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-app-hub-screenshots
+          path: docs/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14

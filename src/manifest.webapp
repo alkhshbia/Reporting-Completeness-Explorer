@@ -1,1 +1,19 @@
-{"name": "Reporting Completeness Explorer", "version": "1.1.0", "description": "Hierarchical reporting performance and improvement monitoring", "launch_path": "index.html", "appType": "APP", "icons": {"48": "icon.svg"}, "developer": {"name": "Reporting Completeness Explorer"}, "activities": {"dhis": {"href": "*"}}}
+{
+  "name": "Reporting Completeness Explorer",
+  "version": "1.1.1",
+  "description": "Hierarchical reporting performance and improvement monitoring",
+  "launch_path": "index.html",
+  "appType": "APP",
+  "icons": {
+    "48": "icon.svg"
+  },
+  "developer": {
+    "name": "Reporting Completeness Explorer"
+  },
+  "activities": {
+    "dhis": {
+      "href": "*"
+    }
+  },
+  "minDHIS2Version": "2.43"
+}
