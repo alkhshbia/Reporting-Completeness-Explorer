@@ -4,7 +4,9 @@ A lightweight DHIS2 web app for national and sub-national surveillance superviso
 
 It runs entirely in the browser on top of the native DHIS2 Web API and Analytics. It needs no backend, stores no credentials and never writes data or metadata to the server.
 
-**Release candidate:** awaiting live DHIS2 compatibility verification and screenshot capture.
+**Release candidate:** synthetic browser checks passed; awaiting live DHIS2 compatibility verification.
+
+![Demonstration overview](docs/screenshots/01-overview.png)
 
 ## Features
 
@@ -24,15 +26,15 @@ All figures come from the native DHIS2 reporting rate metrics (`EXPECTED_REPORTS
 
 ## Screenshots
 
-The reproducible browser test is designed to capture five screenshots from the actual app UI using a fully synthetic API fixture. The names, figures and reporting units are fictional. Capture is pending because Chromium was unavailable in the release-preparation environment. Do not submit the old operational screenshots. Run the procedure in [docs/TESTING.md](docs/TESTING.md).
+Five screenshots were captured from the app UI using a fully synthetic API fixture on GitHub Actions run 50477441945. The images were reviewed; names, figures and reporting units are fictional. Each screenshot visibly identifies the demonstration data. Do not submit the old operational screenshots. See [docs/TESTING.md](docs/TESTING.md) for reproduction.
 
 | Screenshot | Demonstrated feature |
 |---|---|
-| 01-overview.png | Controls and summary indicators |
-| 02-trend.png | Reporting trends |
-| 03-admin2.png | Geographical drill-down |
-| 04-heatmap.png | Reporting consistency |
-| 05-watchlist.png | Prioritization and follow-up |
+| [01-overview.png](docs/screenshots/01-overview.png) | Controls and summary indicators |
+| [02-trend.png](docs/screenshots/02-trend.png) | Reporting trends |
+| [03-admin2.png](docs/screenshots/03-admin2.png) | Geographical drill-down |
+| [04-heatmap.png](docs/screenshots/04-heatmap.png) | Reporting consistency |
+| [05-watchlist.png](docs/screenshots/05-watchlist.png) | Prioritization and follow-up |
 
 Earlier operational screenshots are not approved for redistribution and have been removed from this candidate's current tree. Prior Git history may still contain them: repository owners should assess access and any necessary remediation.
 

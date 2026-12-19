@@ -4,7 +4,7 @@
 - Add BSD-3-Clause license and AI-assisted development/human oversight disclosure.
 - Declare provisional minimum DHIS2 version 2.43, pending live verification.
 - Replace local banner with app content heading; rely on global shell navigation.
-- Remove operational screenshots from candidate tree; add reproducible recipe for five synthetic fixture captures (capture pending).
+- Remove operational screenshots from candidate tree; add five verified synthetic fixture captures and reproducible browser checks.
 - Add reproducible browser tests and documented release gates.
 - No new reporting algorithms or external service integrations.
 
