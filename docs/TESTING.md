@@ -42,3 +42,6 @@ If a local Chromium binary is already installed, set CHROMIUM_PATH to its execut
 
 ## CI
 The candidate review branch includes a GitHub Actions workflow for running the same unit checks and browser harness on a hosted runner. The workflow uses only the synthetic API fixture; it does not access the live DHIS2 server. A successful run produces a screenshot artifact for review. A workflow definition alone is not proof of test completion.
+
+### Hosted run 50477214533
+Unit/syntax checks passed; Chromium installation succeeded. The browser harness reached the screenshot and drill-down stages, then failed on an incorrect test-side local-storage key. The assertion was revised to verify target persistence through the data-set selection UI. A fresh run is required; the initial run is not a browser pass.

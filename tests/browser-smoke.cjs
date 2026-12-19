@@ -99,7 +99,11 @@ const server=http.createServer((req,res)=>{
   await page.click('#back');await page.waitForFunction(()=>!document.querySelector('#csv').disabled);
   assert.equal(await page.locator('#level').inputValue(),'2');
   await page.fill('#compTarget','95');await page.locator('#compTarget').blur();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('rce-target-'+location.origin+'/fixture/api/SET00000001')).comp),95);
+  assert.equal(await page.locator('#compTarget').inputValue(),'95');
+  await page.selectOption('#ds',datasets[1].id);
+  assert.equal(await page.locator('#compTarget').inputValue(),'90');
+  await page.selectOption('#ds',datasets[0].id);
+  assert.equal(await page.locator('#compTarget').inputValue(),'95');
   await page.selectOption('#ds',datasets[1].id);assert.equal(await page.locator('#body tr').count(),0);
   await page.click('#run');await page.waitForFunction(()=>!document.querySelector('#csv').disabled);
   assert.equal(requests.at(-1).pe.length,52);
