@@ -4,7 +4,7 @@ A lightweight DHIS2 web app for national and sub-national surveillance superviso
 
 It runs entirely in the browser on top of the native DHIS2 Web API and Analytics. It needs no backend, stores no credentials and never writes data or metadata to the server.
 
-**Release candidate:** synthetic browser checks passed; awaiting live DHIS2 compatibility verification.
+**Release candidate:** synthetic browser checks and selected live smoke checks passed on DHIS2 2.43.3; awaiting full compatibility and human QA sign-off.
 
 ![Demonstration overview](docs/screenshots/01-overview.png)
 
@@ -40,8 +40,8 @@ Earlier operational screenshots are not approved for redistribution and have bee
 
 ## Requirements
 
-- DHIS2 **2.43** is the intended minimum development target. The manifest sets this as a provisional floor for the release candidate, **not a verified compatibility claim**. Live testing is required before App Hub publication; no earlier releases have been validated. See [test report](docs/TESTING.md).
-- DHIS2 2.42 introduced the global shell. This app supplies only its in-content page title, not a local DHIS2 navigation header. Real global-shell launch and navigation remain to be verified.
+- DHIS2 **2.43** is the intended minimum release series. The earliest and only exact release smoke-tested is **2.43.3 (revision 541f865)** on 19 December 2026. Earlier 2.43 patches and earlier series have not been validated; the candidate remains Development until full validation and human sign-off. See [test report](docs/TESTING.md) for the independent native API comparison and remaining gates.
+- DHIS2 2.42 introduced the global shell. This app supplies only its in-content page title, not a local DHIS2 navigation header. Installation and global-shell launch with a single navigation header passed the live smoke check on 2.43.3.
 - Your user account needs:
   - the authority to install apps (*App Management*) in order to install it
   - read access to the data sets and organisation units you want to analyse
